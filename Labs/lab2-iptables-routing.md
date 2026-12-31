@@ -40,6 +40,13 @@ ping -c 2 172.16.0.2
 
 # From Ubuntu
 ping -c 2 172.16.0.1
+
+# Ping Commands
+fping -a -g 192.168.0.0/24 2>/dev/null
+
+for ip in $(seq 1 254); do
+  ping -c 1 -W 1 172.16.0.$ip > /dev/null 2>&1 && echo "172.16.0.$ip is up"
+done
 ```
 
 ## Network Diagram
